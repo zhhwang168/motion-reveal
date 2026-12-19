@@ -6,7 +6,7 @@ Create random-dot animations with subjects visible during motion and hidden in p
 
 ## Interactive experiment
 
-[Explore The Lake](https://main-gate-arh.pages.dev/lake-world/) · [Watch the clue film](https://main-gate-arh.pages.dev/lake-world/clue.mp4)
+[Explore The Lake](https://main-gate-arh.pages.dev/lake-world/) · [Watch the clue film](https://main-gate-arh.pages.dev/lake-world/clue.mp4) · [Download MP4](examples/lake-world/clue.mp4)
 
 The example includes a browser-based encrypted reveal and a vertical clue film.
 
@@ -29,4 +29,9 @@ The included sample mask is a hopping rabbit. Other subjects require a bright-on
 The renderer supports English and Chinese captions. Output files must not already exist.
 
 
+
+
+## License
+
+Released under the [MIT License](LICENSE). Copyright © 2026 zhhwang168.
 
