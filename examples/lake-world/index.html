@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Explore a quiet lake and unlock the world hidden beneath it.">
+<title>The Lake · Motion Reveal</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#091722;color:#eaf5f5;font-family:system-ui,-apple-system,"Microsoft YaHei",sans-serif}main{max-width:1240px;margin:auto;padding:24px 32px 38px}header{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:0 0 21px;border-bottom:1px solid #29404c}.brand{font-size:15px;letter-spacing:.17em;font-weight:800;color:#81e3cb}.edition{font-size:12px;color:#a0b8c5;letter-spacing:.13em}button,input{font:inherit}button{cursor:pointer;border:0;border-radius:10px;font-weight:700;padding:13px 19px;background:#83e6ce;color:#09241f}button:focus-visible,input:focus-visible{outline:2px solid #8df4df;outline-offset:3px}.lang,.secondary{background:#1b3443;color:#d8eeef}.lang{padding:8px 12px;font-size:13px}.intro{padding:25px 0 20px}.eyebrow{font-size:12px;letter-spacing:.2em;color:#82dfc9;font-weight:700}h1{font-size:clamp(36px,6vw,76px);letter-spacing:-.055em;line-height:1.06;margin:10px 0}p{color:#adc4cf;line-height:1.65;margin:8px 0}.stage{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:18px;border:1px solid #3c5968;background:#193547;box-shadow:0 20px 60px #020b1255}canvas{display:block;width:100%;height:100%}.badge{position:absolute;left:15px;bottom:15px;background:#071825d9;border:1px solid #527481;border-radius:20px;padding:7px 13px;font-size:12px;color:#d6f5ef}.controls{display:grid;grid-template-columns:1fr 1.55fr;gap:30px;margin-top:22px;padding:24px;border:1px solid #294450;border-radius:16px;background:#102532}.controls h2{font-size:21px;margin:0 0 5px}.controls p{font-size:14px}.row{display:flex;gap:9px;flex-wrap:wrap}input{flex:1;min-width:145px;padding:13px;border:1px solid #406071;border-radius:10px;background:#091a26;color:white}label{display:block;font-size:13px;font-weight:650;margin-bottom:9px;color:#cde0e4}#message{font-size:13px;min-height:20px;margin-top:9px;color:#94b8c5}.toggle{display:flex;gap:8px;align-items:center;margin:12px 0 0;font-weight:400}.toggle input{flex:none;min-width:0;accent-color:#83e6ce}footer{margin-top:22px;color:#819da9;font-size:12px;letter-spacing:.04em}@media(max-width:700px){main{padding:16px}.controls{grid-template-columns:1fr;gap:14px;padding:17px}.stage{border-radius:11px}.edition{display:none}.badge{bottom:7px;left:7px;padding:5px 9px;font-size:10px}}
+</style>
+</head><body><main>
+<header><span class="brand">MOTION REVEAL <span class="edition"> / FIELD STUDIES</span></span><button class="lang" id="lang">中文</button></header>
+<section class="intro"><div class="eyebrow" data-en="EXPERIMENT 01 / THE LAKE" data-zh="实验 01 / 湖泊">EXPERIMENT 01 / THE LAKE</div>
+<h1 data-en="What lies beneath?" data-zh="湖底藏着什么？">What lies beneath?</h1>
+<p data-en="A quiet lake holds a second world. Find the key in the video, then return here to reveal it." data-zh="平静的湖面藏着另一个世界。去视频里寻找密钥，回来解锁。">A quiet lake holds a second world. Find the key in the video, then return here to reveal it.</p></section>
+<div class="stage"><canvas id="scene" width="1920" height="1080" aria-label="Animated lake scene"></canvas><div class="badge" id="badge">● Surface view</div></div>
+<section class="controls"><div><h2 data-en="Decode the scene" data-zh="解码湖景">Decode the scene</h2><p data-en="The key is hidden in the companion video. Enter it exactly as shown, including uppercase letters and the hyphen." data-zh="密钥藏在配套视频中。请按画面中的大小写和连字符输入。">The key is hidden in the companion video. Enter it exactly as shown, including uppercase letters and the hyphen.</p></div>
+<form id="form"><label for="key" data-en="Secret key" data-zh="秘密密钥">Secret key</label><div class="row"><input id="key" type="password" autocomplete="off" required placeholder="Enter key"><button id="unlock" type="submit" data-en="Reveal" data-zh="显影">Reveal</button><button id="reset" class="secondary" type="button" data-en="Reset" data-zh="重置">Reset</button></div>
+<label class="toggle"><input id="enabled" type="checkbox" checked><span data-en="Reveal enabled" data-zh="启用显影">Reveal enabled</span></label>
+<div id="message" role="status" aria-live="polite"></div></form></section>
+<footer>MOTION REVEAL · INTERACTIVE FIELD STUDIES</footer>
+</main>
+<script src="vault.js"></script>
+<script>
+const $=s=>document.querySelector(s),canvas=$('#scene'),ctx=canvas.getContext('2d'),keyInput=$('#key'),message=$('#message'),badge=$('#badge'),enabled=$('#enabled'),unlock=$('#unlock');
+const lake=new Image();lake.src='lake.webp';
+let layer=null,progress=0,goal=0,lang='en',serial=0,last=0,notice='';
+const words={en:{surface:'● Surface view',revealed:'● Hidden world',wrong:'Key not recognized. Surface view remains.',ok:'Key accepted. Hidden world revealed.',off:'Reveal is disabled.',reset:'Surface view restored.',busy:'Decoding…',error:'Please open this page over HTTPS or localhost.'},zh:{surface:'● 湖面场景',revealed:'● 隐藏世界',wrong:'密钥不匹配，保持湖面场景。',ok:'密钥正确，隐藏世界已显现。',off:'显影已关闭。',reset:'已恢复湖面。',busy:'正在解码…',error:'请通过 HTTPS 或 localhost 打开网页。'}};
+function say(k){notice=k;message.textContent=words[lang][k]||''}
+function updateBadge(){badge.textContent=words[lang][goal?'revealed':'surface']}
+function setLang(){document.documentElement.lang=lang;document.querySelectorAll('[data-en]').forEach(e=>e.textContent=e.dataset[lang]);$('#lang').textContent=lang==='en'?'中文':'English';keyInput.placeholder=lang==='en'?'Enter key':'输入密钥';updateBadge();say(notice)}
+$('#lang').onclick=()=>{lang=lang==='en'?'zh':'en';setLang()};
+const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+function reset(){serial++;goal=0;unlock.disabled=false;updateBadge()}
+$('#reset').onclick=()=>{reset();keyInput.value='';say('reset')};
+enabled.onchange=()=>{if(!enabled.checked){reset();say('off')}else say('reset')};
+$('#form').onsubmit=async e=>{
+ e.preventDefault();if(!enabled.checked){say('off');return}if(!crypto.subtle){say('error');return}
+ const id=++serial;unlock.disabled=true;say('busy');
+ try{
+ const material=await crypto.subtle.importKey('raw',new TextEncoder().encode(keyInput.value),'PBKDF2',false,['deriveKey']);
+ const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:bytes(vault.salt),iterations:600000,hash:'SHA-256'},material,{name:'AES-GCM',length:256},false,['decrypt']);
+ const data=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes(vault.iv)},key,bytes(vault.data));
+ const bitmap=await createImageBitmap(new Blob([data],{type:'image/png'}));
+ if(id!==serial){bitmap.close();return}layer?.close();layer=bitmap;goal=1;updateBadge();say('ok');
+ }catch(err){if(id===serial){goal=0;updateBadge();say(err.name==='OperationError'?'wrong':'error')}}
+ finally{if(id===serial)unlock.disabled=false}
+};
+function draw(t){
+ const dt=Math.min(50,t-(last||t));last=t;progress+=Math.sign(goal-progress)*Math.min(Math.abs(goal-progress),dt/1300);
+ const p=progress*progress*(3-2*progress);
+ if(lake.complete&&lake.naturalWidth)ctx.drawImage(lake,0,0,1920,1080);
+ if(layer&&p>0){
+ ctx.save();ctx.globalAlpha=Math.min(1,p*2);ctx.beginPath();ctx.rect(0,970-800*p,1920,1100);ctx.clip();ctx.drawImage(layer,0,0);ctx.restore();
+ }
+ // Rings move across the lake as the hidden scene emerges.
+ for(let j=0;j<3;j++){
+ let phase=(t*.00022+j/3)%1;ctx.strokeStyle='rgba(193,247,232,'+(0.16*(1-phase)*(1-p*.5))+')';ctx.lineWidth=2;
+ ctx.beginPath();ctx.ellipse(1010,765,30+phase*260,4+phase*27,0,0,Math.PI*2);ctx.stroke();
+ }
+ for(let j=0;j<2;j++){
+ let x=((t*.07+j*850)%2150)-100,y=125+j*37+Math.sin(t*.001+j)*10,w=1+Math.sin(t*.005+j)*.25;
+ ctx.fillStyle='#284758';ctx.beginPath();ctx.moveTo(x,y-7*w);ctx.quadraticCurveTo(x+20,y-5*w,x+31,y+8);ctx.quadraticCurveTo(x+44,y-4*w,x+60,y-8*w);ctx.quadraticCurveTo(x+43,y+3,x+33,y+14);ctx.quadraticCurveTo(x+18,y+2,x,y-7*w);ctx.fill();
+ }
+ requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+</script>
+</body></html>
