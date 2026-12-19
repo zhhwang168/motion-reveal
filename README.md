@@ -1,5 +1,7 @@
 # Motion Reveal
 
+[Main Gate homepage](https://main-gate-arh.pages.dev/)
+
 Create random-dot animations with subjects visible during motion and hidden in paused frames.
 
 ## Install
@@ -19,3 +21,4 @@ node scripts/render.cjs --mask action.mkv --seconds 10 --out animation.mp4
 The included sample mask is a hopping rabbit. Other subjects require a bright-on-black image or video mask. See [SKILL.md](SKILL.md) for details and [menu.md](menu.md) for ideas.
 
 The renderer supports English and Chinese captions. Output files must not already exist.
+
