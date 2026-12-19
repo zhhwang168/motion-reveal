@@ -1,0 +1,4 @@
+interface:
+  display_name: "Motion Reveal"
+  short_description: "Create hidden random-dot animations that appear during playback."
+  default_prompt: "Use $motion-reveal to create a vertical animation that reveals its subject during playback."

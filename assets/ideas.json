@@ -1,0 +1,20 @@
+[
+{"id":"pause","name":"暂停截图","mask":"任意主体，动作始终可见","zh":["看见它就按暂停","这次，直接截图","证据呢？"],"en":["Pause when you see it.","Now take a screenshot.","Where’s the proof?"]},
+{"id":"sleep","name":"快睡着了","mask":"绵羊跳过栅栏，最后一只折返","zh":["快睡着才看得见","数数有几只","谁又跳回去了？"],"en":["Almost asleep?","Count the sheep.","Who jumped back?"]},
+{"id":"sharp","name":"眼神犀利","mask":"老鹰掠过，第二遍收起翅膀","zh":["眼尖的先别说","它从哪边飞来？","敢暂停确认吗？"],"en":["Sharp eyes only.","Which way did it fly?","Pause to check."]},
+{"id":"monday","name":"周一逃跑","mask":"提公文包的小人冲出画面","zh":["明天又是周一","谁跑得这么快？","工牌都跑掉了"],"en":["Monday again.","Who’s running away?","There goes the badge."]},
+{"id":"night","name":"熬夜彩蛋","mask":"猫头鹰睁眼再眨眼","zh":["据说凌晨两点","它才会睁开眼","你俩谁先眨眼？"],"en":["Up past two?","Watch those eyes.","Who blinked first?"]},
+{"id":"food","name":"深夜加餐","mask":"汉堡转身，掉出一根薯条","zh":["我说我不饿","直到看见这个","还掉了一根！"],"en":["I said I wasn’t hungry.","Then I saw this.","One fry escaped."]},
+{"id":"back","name":"腰龄测试","mask":"弯腰的人捡起拐杖","zh":["眼睛还没看清","腰先认出来了","你也想扶一下？"],"en":["My eyes missed it.","My back knew.","Need a hand?"]},
+{"id":"single","name":"单身彩蛋","mask":"两个人牵手，旁边出现一只狗","zh":["单身久了","这里能看到两个","旁边那只也算？"],"en":["Been single a while?","I see a couple.","Does the dog count?"]},
+{"id":"payday","name":"月底余额","mask":"钞票长翅膀飞走","zh":["工资刚到账","盯紧了","又飞走了"],"en":["Payday.","Keep an eye on it.","And it’s gone."]},
+{"id":"banana","name":"该休假了","mask":"香蕉跳舞，最后滑倒","zh":["如果你看见它","还看见它跳舞","咱俩都该休假了"],"en":["If you see it dance…","You saw that too?","We need a vacation."]},
+{"id":"reverse","name":"反向心理","mask":"任意主体，最好逐渐靠近","zh":["这里只是噪点","千万别盯着看","谁让你看了？"],"en":["Just static.","Don’t stare.","I told you."]},
+{"id":"denial","name":"一本正经","mask":"任意主体，动作越荒唐越好","zh":["朋友说这里没东西","我截了张图","他居然是对的"],"en":["My friend saw nothing.","I took a screenshot.","He was right."]},
+{"id":"word","name":"猜隐藏字","mask":"单字或短词，留足辨认时间","zh":["别暂停","读出藏着的字","截图交作业？"],"en":["Keep it playing.","Read the hidden word.","Show me a screenshot."]},
+{"id":"count","name":"数动作","mask":"兔子反复跳跃，按完整周期计数","zh":["盯住它的脚","一共跳了几次？","别把重播算进去"],"en":["Watch the feet.","How many jumps?","Replays don’t count."]},
+{"id":"fish","name":"二次发现","mask":"大鱼游过，小鱼从反方向穿过","zh":["看清第一条了？","再看看它身后","第二条往哪游？"],"en":["Spotted the first fish?","Look behind it.","Which way did it go?"]},
+{"id":"dance","name":"猜舞步","mask":"舞者先做标志动作再定格","zh":["认得这段舞吗？","跟着做一遍","别暂停学动作"],"en":["Know this dance?","Try the moves.","No pausing!"]},
+{"id":"double","name":"双重图案","mask":"兔子耳朵转成鸭嘴，用两种视角","zh":["第一眼看到了啥？","换个角度再看","怎么多了一种？"],"en":["What did you see?","Look again.","Two animals?"]},
+{"id":"crowd","name":"数隐藏动物","mask":"多只轮廓清晰的动物，逐个出现","zh":["第一只很好找","还有几只？","截图慢慢数吧"],"en":["One is easy.","How many more?","Screenshot and count."]}
+]

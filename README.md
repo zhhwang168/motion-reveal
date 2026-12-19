@@ -1,0 +1,21 @@
+# Motion Reveal
+
+Create random-dot animations with subjects visible during motion and hidden in paused frames.
+
+## Install
+
+Copy this repository into your agent's skills directory as `motion-reveal`. The entry point is `SKILL.md`.
+
+## Render locally
+
+Install Node.js 18.3+ and FFmpeg with libx264 and ffprobe on PATH.
+
+```sh
+node scripts/render.cjs --list
+node scripts/render.cjs --idea pause --challenge en --palette aurora --out challenge.mp4
+node scripts/render.cjs --mask action.mkv --seconds 10 --out animation.mp4
+```
+
+The included sample mask is a hopping rabbit. Other subjects require a bright-on-black image or video mask. See [SKILL.md](SKILL.md) for details and [menu.md](menu.md) for ideas.
+
+The renderer supports English and Chinese captions. Output files must not already exist.
