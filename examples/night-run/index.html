@@ -1,0 +1,12 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Night Run</title>
+<style>body{margin:0;background:#020508;display:grid;place-items:center;height:100dvh}button{width:min(100vw,56.25dvh);aspect-ratio:9/16;position:relative;border:0;cursor:pointer;background:black}video{position:absolute;inset:0;width:100%;height:100%}button:after{content:'';position:absolute;top:2.1%;left:90.4%;width:6.1%;aspect-ratio:1;background:#03131f;border:1px solid #ace9ff;border-radius:50%}button:before{content:'';position:absolute;left:92.8%;top:3%;border-left:1.8vmin solid #ace9ff;border-top:1vmin solid transparent;border-bottom:1vmin solid transparent;z-index:2;transform:scale(.7)}.running:before,.running:after{display:none}#m{opacity:0}.running #m{opacity:1}</style>
+<button aria-label="Play or pause"><video id=b muted playsinline loop preload=auto src="empty.mp4"></video><video id=m playsinline loop preload=auto src="chase.mp4"></video></button>
+<script>
+const btn=document.querySelector('button'),movie=document.querySelector('#m'),bg=document.querySelector('#b')
+btn.onclick=()=>{if(movie.paused){movie.play();bg.play().catch(()=>{})}else movie.pause()}
+movie.onplaying=()=>btn.classList.add('running')
+movie.onpause=()=>{btn.classList.remove('running');bg.pause();if(bg.readyState)bg.currentTime=movie.currentTime}
+movie.ontimeupdate=()=>{if(!movie.paused&&bg.readyState&&Math.abs(bg.currentTime-movie.currentTime)>.12)bg.currentTime=movie.currentTime}
+document.onkeydown=e=>{if(e.code==='Space'){e.preventDefault();if(!e.repeat)btn.click()}}
+</script></html>
+

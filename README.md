@@ -4,7 +4,15 @@
 
 Create random-dot animations with subjects visible during motion and hidden in paused frames.
 
-## Interactive experiment
+## Night Run
+
+[Play the full-color chase](https://main-gate-arh.pages.dev/night-run/) · [Download the motion illusion MP4](https://raw.githubusercontent.com/zhhwang168/motion-reveal/main/examples/night-run/night-run.mp4) · [Example files](examples/night-run/)
+
+A horned creature charges down a flooded corridor in a 10-second loop. The soundtrack includes heavy footsteps and a sudden growl.
+
+In the 60 fps MP4, moving dots reveal the creature. Pause to see the corridor. In the full-color player, click the picture or press Space to switch between the chase and the empty corridor. For offline playback, keep `index.html`, `chase.mp4` and `empty.mp4` together.
+
+## The Lake
 
 [Explore The Lake](https://main-gate-arh.pages.dev/lake-world/) · [Watch the clue film](https://main-gate-arh.pages.dev/lake-world/clue.mp4) · [Download MP4](examples/lake-world/clue.mp4)
 
@@ -34,4 +42,5 @@ The renderer supports English and Chinese captions. Output files must not alread
 ## License
 
 Released under the [MIT License](LICENSE). Copyright © 2026 zhhwang168.
+
 
