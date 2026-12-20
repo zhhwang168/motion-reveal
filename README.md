@@ -4,6 +4,12 @@
 
 Create random-dot animations with subjects visible during motion and hidden in paused frames.
 
+## Video tutorial
+
+[Watch the full tutorial on YouTube](https://youtu.be/9qcQfygLJG0)
+
+Henry and Pip show how to hide a dinosaur in moving dots, make the monster disappear when you pause Night Run, and unlock The Lake offline. Collect Pip’s three clues as you watch to find the password.
+
 ## Night Run
 
 [Play the full-color chase](https://main-gate-arh.pages.dev/night-run/) · [Download the motion illusion MP4](https://raw.githubusercontent.com/zhhwang168/motion-reveal/main/examples/night-run/night-run.mp4) · [Example files](examples/night-run/)
